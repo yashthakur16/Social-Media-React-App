@@ -24,6 +24,9 @@ A single-page social media web application built with **React** that allows user
 - **Build Tools:** Vite / CRA (depending on setup)  
 
 ---
+
+## 📁 Project Structure
+
 ````
 social-media-react-app/
 ├─ src/
@@ -78,5 +81,5 @@ Yash Thakur
 📍 Pune, Maharashtra
 
 
-## 📁 Project Structure
+
 

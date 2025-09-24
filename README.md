@@ -24,7 +24,7 @@ A single-page social media web application built with **React** that allows user
 - **Build Tools:** Vite / CRA (depending on setup)  
 
 ---
-
+````
 social-media-react-app/
 ├─ src/
 │ ├─ components/ # Reusable components (Post, Feed, etc.)
@@ -34,14 +34,14 @@ social-media-react-app/
 │ └─ index.js # Entry point
 ├─ public/
 └─ package.json
-
+````
 
 ---
 
 ## ⚡ Getting Started
 
 ### 1. Clone the repository
-```bash
+````
 git clone https://github.com/yashthakur16/Social-Media-React-App.git
 
 cd Social-Media-React-App
@@ -49,6 +49,8 @@ cd Social-Media-React-App
 npm install
 
 npm start
+
+````
 
 📚 Learning Highlights
 

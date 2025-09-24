@@ -30,7 +30,7 @@ A single-page social media web application built with **React** that allows user
 ````
 social-media-react-app/
 ├─ src/
-│ ├─ components/ # Reusable components (Post, Feed, etc.)
+│ ├─ components/ # Reusable components 
 │ ├─ context/ # Global state and reducers
 │ ├─ pages/ # Main page components
 │ ├─ App.js # Root component

@@ -1,22 +1,28 @@
-import { useContext, useState, useEffect } from "react";
 import Post from "./Post";
-import { PostData } from "../store/post-data";
 import EmptyHandler from "./EmptyHandler";
-import LoadingSpinner from "./LoadingSpinner";
+import { useLoaderData } from "react-router-dom";
 
 function PostList() {
-  let posts = useContext(PostData).posts;
-  let fetching = useContext(PostData).fetching;
+  let posts = useLoaderData();
 
   return (
     <>
-      {fetching && <LoadingSpinner></LoadingSpinner>}
+      {/* {<LoadingSpinner></LoadingSpinner>} */}
 
-      {!fetching && posts.length === 0 && <EmptyHandler></EmptyHandler>}
-      {!fetching &&
-        posts.map((items) => <Post items={items} key={items.title}></Post>)}
+      {posts.length === 0 && <EmptyHandler></EmptyHandler>}
+      {posts.map((items) => (
+        <Post items={items} key={items.title}></Post>
+      ))}
     </>
   );
 }
+
+export const PostListLoader = () => {
+  return fetch("https://dummyjson.com/posts")
+    .then((res) => res.json())
+    .then((data) => {
+      return data.posts;
+    });
+};
 
 export default PostList;

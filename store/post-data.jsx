@@ -12,47 +12,18 @@ let reducer = (state, action) => {
     newObj = state.filter((i) => i.id !== action.id);
   }
 
-  if (action.type === "DEFAULT") {
-    return action.posts;
-  }
-
   return newObj;
 };
 
 let PostDataProvider = (props) => {
   let [post, dispatchPost] = useReducer(reducer, []);
 
-  let [fetching, setfetching] = useState(false);
-
-  useEffect(() => {
-    // let controller = new AbortController();
-    // let signal = controller.signal;
-
-    setfetching(true);
-    fetch("https://dummyjson.com/posts")
-      .then((res) => res.json())
-      .then((data) => {
-        getDefault(data.posts);
-        setfetching(false);
-      });
-  }, []);
-
-  let getDefault = (posts) => {
-    let action = {
-      type: "DEFAULT",
-      posts: posts,
-    };
-    console.log("called");
-
-    dispatchPost(action);
-  };
-
   let addPost = (posts) => {
     let action = {
       type: "ADD",
-      t: "New Post",
-      b: posts.title,
-      u: posts.id,
+      t: posts.title,
+      b: posts.body,
+      u: posts.userId,
     };
     console.log(posts);
     dispatchPost(action);
@@ -71,7 +42,6 @@ let PostDataProvider = (props) => {
         posts: post,
         addPost: addPost,
         removePost: removePost,
-        fetching: fetching,
       }}
     >
       {props.children}
